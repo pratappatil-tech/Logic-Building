@@ -1,0 +1,264 @@
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Header File
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+#include<stdio.h>
+#include<stdlib.h>
+//#include<unistd.h>
+#include<string.h>
+
+#include<iostream>
+using namespace std;
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//   User define Macros(#)
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+# define MaxFILESIZE 100
+
+# define MAXINODE 5
+
+# define READ 1
+# define WRITE 2
+# define EXECUTE 4
+
+# define REGULARFILE 1
+# define SPECIALFILE 2
+
+# define START 0
+# define CURRENT 1
+# define END 2
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Structure Name :
+//      
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+struct BootBlock
+{
+    char information[100];
+};
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Structure Name :    SuperBlock
+//      Description :       
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+struct SuperBlock
+{
+    int TotalInodes;
+    int FreeInode;
+
+};
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Structure Name :    Inode
+//      Description :       Holds Information about File 
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+typedef struct Inode
+{
+    char FileName[50];
+    int InodeNumber;
+    int FileSize;
+    int ActualFileSize;
+    int FileType;
+    int ReferenceCount;
+    int permission;
+    int LinkCount;
+    char *Buffer;
+    struct Inode *next;
+
+}INODE, *PINODE, **PPINODE;
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Structure Name :    FileTable
+//      Description :       Holds Information about Open File 
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+typedef struct FileTable
+{
+    int ReadOffset;
+    int WriteOffset;
+    int Count;
+    int Mode;
+    PINODE ptrinode;
+}FILETABLE, *PFILETABLE;
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Structure Name :    UAREA
+//      Description :       Holds Information about the process
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+struct UAREA
+{
+    char ProcessName[50];
+    PFILETABLE UFDT[MAXINODE];         //array of file table
+
+};
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Global variable or objects used in project 
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+SuperBlock Superobj;
+PINODE Head = NULL;
+UAREA uareaobj;
+BootBlock bootbobj;
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Function Name :     InitializeUAREA
+//      Description :       It is used to create link list of Inode
+//      Author :
+//      Date :
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+void InitialiseUAREA()
+{
+    strcpy(uareaobj.ProcessName, "Myexe");
+    int i = 1;
+
+    while(i < MAXINODE)
+    {
+        uareaobj.UFDT[i] = NULL;
+        i++;
+    }
+
+    cout<<"Marvellous CVFS : UREA initialise"<<"\n";
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Function Name :     InitializeSuperblock
+//      Description :       It is used to initialize yhe contants of super block
+//      Author :
+//      Date :
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+void InitialiseSuperblock()
+{
+    Superobj.TotalInodes = MAXINODE;
+    Superobj.FreeInode = MAXINODE;
+
+    cout<<"Marvellous CVFS : Super block initialise successfully"<<"\n";
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Function Name :     CreateDILB
+//      Description :       It is used to create link list of Inode
+//      Author :
+//      Date :
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+void CreateDILB()
+{
+    int i = 1;
+    PINODE newn = NULL;
+    PINODE temp = Head;
+
+    while(i <= MAXINODE)
+    {
+        newn = new INODE;
+        newn->InodeNumber = i;
+        newn->FileSize = 0;
+        newn->ActualFileSize = 0;
+        newn->LinkCount = 0;
+        newn->permission = 0;
+        newn->Buffer = NULL;
+        newn->next = NULL;
+
+        if(temp == NULL)
+        {
+            Head = newn;
+            temp = Head;
+        }
+        else
+        {
+            temp->next = newn;
+            temp = temp->next;
+        }
+
+        i++;
+
+    }
+    cout<<"Marvellous CVFS : DILB created successfully"<<"\n";
+}
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//      Function Name :     StartAuxilaryDataInitialisation
+//      Description :       It is used to initialize yhe contants of super block
+//      Author :
+//      Date :
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+void StartAuxilaryDataInitialisation()
+{
+    strcpy(bootbobj.information ," Boot process of operating system is done");
+    
+    cout<<bootbobj.information<<"\n";
+
+    InitialiseSuperblock();
+
+    CreateDILB();
+
+    InitialiseUAREA();
+
+    cout<<"Marvellous CVFS : Auxilart data initialise successfully"<<"\n";
+}
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Entry point Function of project (main)
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+int main()               
+{
+    char str[80] = {'\0'};
+    int iCount = 0;
+    char Command[4][80];
+    StartAuxilaryDataInitialisation();
+
+    cout<<"--------------------------------------------------------------------------------------\n";
+    cout<<"------------------------Marvellous CVFS Started Successfully--------------------------\n";
+    cout<<"--------------------------------------------------------------------------------------\n";
+
+
+    while(1)
+    {
+       printf("\nMarvellous CVFS >");
+       fgets(str,sizeof(str),stdin);
+
+       iCount = sscanf(str,"%s %s %s %s");
+
+    }   // End of while ( custom shell )
+
+    
+
+    return 0;
+}   // End of main

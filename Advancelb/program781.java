@@ -1,0 +1,32 @@
+import java.util.*;
+
+
+class program778
+{
+    public static int FormIP(int iNo1, int iNo2, int iNo3, int iNo4)
+    {
+        iNo1 = iNo1 << 24;
+        iNo2 = iNo2 << 16;
+        iNo3 = iNo3 << 8;
+        iNo4 = iNo4 << 0;
+
+        int Ip = iNo1 | iNo2 | iNo3 | iNo4;
+
+        return Ip;
+    }
+    public static void main(String[] args) 
+    {
+        Scanner sobj = new Scanner(System.in);
+        
+        System.out.println("Enter IP Address");
+        int iNo1 = sobj.nextInt();
+        int iNo2 = sobj.nextInt();
+        int iNo3 = sobj.nextInt();
+        int iNo4 = sobj.nextInt();
+
+        int iRet = FormIP(iNo1,iNo2,iNo3,iNo4);
+
+        System.out.println("Formed no contains ip address is "+ iRet);
+    }
+    
+}

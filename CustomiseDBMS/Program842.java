@@ -1,0 +1,129 @@
+import java.util.*;
+import java.io.*;
+
+class Employee  implements Serializable
+{
+    public int EmpID;
+    public String EmpName;
+    public int EmpAge;
+    public String EmpAddress;
+    public int EmpSalary;
+
+    private static int Counter = 1;
+    
+    public Employee( String b, int c, String d,int e)
+    {
+        this.EmpID = Counter++;
+        this.EmpName = b;
+        this.EmpAge = c;
+        this.EmpAddress = d;
+        this.EmpSalary = e;
+    }
+
+    public void DisplayInformation()
+    {
+        System.out.println(" ID :"+EmpID+" Name : "+ this.EmpName+" Age :"+EmpAge+" Address :"+EmpAddress+ " Salary :"+EmpSalary);
+    }
+
+    public String toString()
+    {
+        return " ID :"+EmpID+" Name : "+ this.EmpName+" Age :"+EmpAge+" Address :"+EmpAddress+ " Salary :"+EmpSalary;
+    }
+}
+
+class MarvellousDBMS implements Serializable
+{
+    private LinkedList <Employee> Table;
+
+    public MarvellousDBMS()
+    {
+        System.out.println("Marvellous DBMS Started Successfully ...");
+        Table = new LinkedList<>();
+    }
+
+    // 1, patu, 21, pune , 21000
+    public void InsertIntoTable(String name, int age, String Address, int salary)
+    {
+        Employee eobj = new Employee(name, age, Address, salary);
+
+        Table.add(eobj);
+
+        System.out.println("Marvellous DBMS : > New record insterted Successfully");
+    }
+
+    public void SelectStarFrom()
+    {
+
+    }
+}
+
+class Program842
+{
+    public static void main(String A[]) throws Exception
+    {
+        MarvellousDBMS mobj = new MarvellousDBMS();
+
+        Scanner sobj = new Scanner(System.in);
+        int iOption = 0;
+        int age = 0;
+        int salary = 0;
+
+        String Address = "";
+        String name = "";
+
+
+        System.out.println("-------------------------------------------------------------------");
+        System.out.println("-------------------------- Marvellous DBMS ------------------------");
+        System.out.println("-------------------------------------------------------------------");
+
+        while(iOption != 20)
+        {
+            
+
+            System.out.println("-------------------------------------------------------------------");
+            System.out.println("1 : Insert into Employee");
+            System.out.println("2 : Select * from Employee");
+            System.out.println("20 : Terminate the DBMS");
+            System.out.println("-------------------------------------------------------------------");
+
+            System.out.println("Please Select the desired operation on Database");
+            iOption = sobj.nextInt();
+
+            if(iOption == 1)
+            {
+                System.out.println("Enter the that you want to insert");
+
+                sobj.nextLine();
+
+                System.out.println("Enter name");
+                name = sobj.nextLine();
+
+                System.out.println("Enter age");
+                age = sobj.nextInt();
+
+                System.out.println("Enter Address");
+                Address = sobj.nextLine();
+
+                sobj.nextLine();
+
+                System.out.println("Enter salary");
+                salary = sobj.nextInt();
+
+                mobj.InsertIntoTable("sagar", 21, "pune", 210000);
+
+            }
+            else if(iOption == 2)
+            {
+
+            }
+            else if(iOption == 20)
+            {
+                System.out.println("Thank you for usin");
+                break;
+            }
+
+        }
+
+    }
+    
+}
